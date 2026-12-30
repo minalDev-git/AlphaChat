@@ -31,29 +31,29 @@ graph.add_node("chat_node",chat_node)
 graph.add_edge(START, "chat_node")
 graph.add_edge("chat_node",END)
 
-workflow = graph.compile(checkpointer=checkpointer)
+chatbot = graph.compile(checkpointer=checkpointer)
 
 # initial_state = {'messages': [HumanMessage(content="What is the capital of India?")]}
 # result = workflow.invoke(initial_state, config=config) # type: ignore
 
-thread_id = "1"
-config = {"configurable": {"thread_id": thread_id}}
+# thread_id = "1"
+# config = {"configurable": {"thread_id": thread_id}}
 
 # loop until the user says "exit", "quit" or "bye"
-while True:
-    user_query = input("You: ")
+# while True:
+#     user_query = input("You: ")
 
-    if user_query.strip().lower() in ["exit", "quit", "bye"]:
-        break
+#     if user_query.strip().lower() in ["exit", "quit", "bye"]:
+#         break
 
-    # define a thread using a config before invoking the graph
-    # config = {"configurable": {"thread_id": thread_id}}
-    result = workflow.invoke(
-        {"messages": [HumanMessage(content=user_query)]},
-        config=config, # type: ignore
-    )
+#     # define a thread using a config before invoking the graph
+#     # config = {"configurable": {"thread_id": thread_id}}
+#     result = chatbot.invoke(
+#         {"messages": [HumanMessage(content=user_query)]},
+#         config=config, # type: ignore
+#     )
 
-    # Extract the AIMessage
-    print(f"AI: {result['messages'][-1].content}")
+#     # Extract the AIMessage
+#     print(f"AI: {result['messages'][-1].content}")
 
-print(list(workflow.get_state_history(config=config)))# type: ignore
+# print(list(workflow.get_state_history(config=config)))# type: ignore
