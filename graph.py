@@ -41,9 +41,9 @@ config = {"configurable": {"thread_id": thread_id}}
 
 # loop until the user says "exit", "quit" or "bye"
 while True:
-    user_query = input("You: ").strip().lower()
+    user_query = input("You: ")
 
-    if user_query in ["exit", "quit", "bye"]:
+    if user_query.strip().lower() in ["exit", "quit", "bye"]:
         break
 
     # define a thread using a config before invoking the graph
