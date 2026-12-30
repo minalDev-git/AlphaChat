@@ -33,10 +33,10 @@ graph.add_edge("chat_node",END)
 
 workflow = graph.compile(checkpointer=checkpointer)
 
-initial_state = {'messages': [HumanMessage(content="What is the capital of India?")]}
-result = workflow.invoke(initial_state) # type: ignore
+# initial_state = {'messages': [HumanMessage(content="What is the capital of India?")]}
+# result = workflow.invoke(initial_state, config=config) # type: ignore
 
-thread_id = '1'
+thread_id = "1"
 config = {"configurable": {"thread_id": thread_id}}
 
 # loop until the user says "exit", "quit" or "bye"
@@ -48,7 +48,10 @@ while True:
 
     # define a thread using a config before invoking the graph
     # config = {"configurable": {"thread_id": thread_id}}
-    result = workflow.invoke({'messages': [HumanMessage(content=user_query)]}, config=config) # type: ignore
+    result = workflow.invoke(
+        {"messages": [HumanMessage(content=user_query)]},
+        config=config, # type: ignore
+    )
 
     # Extract the AIMessage
     print(f"AI: {result['messages'][-1].content}")
