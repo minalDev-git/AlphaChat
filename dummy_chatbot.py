@@ -15,10 +15,6 @@ from graph import chatbot
 if "message_history" not in st.session_state:
     st.session_state['message_history'] = []
 
-# temporarily added this to avoid checkpointer error
-thread_id = "1"
-CONFIG = {"configurable": {"thread_id": thread_id}}
-
 def display_history():
     # before displaying the current conversation, we'll display the msg history 
     for msg in st.session_state['message_history']:
@@ -26,12 +22,6 @@ def display_history():
             st.text(msg['content'])
 
 display_history()
-
-def assistant_reply(user_input):
-    return chatbot.invoke(
-        {"messages": [HumanMessage(content=user_input)]},
-        config=CONFIG # type: ignore
-    )['messages'][-1].content
 
 user_input = st.chat_input("Type here...")
 
@@ -41,10 +31,19 @@ if user_input:
     with st.chat_message('user'):
         st.text(user_input)
 
-    # invoke the graph
-    response = assistant_reply(user_input)
-
-    # first add the msg to history
-    st.session_state['message_history'].append({'role':'assistant','content': response})
     with st.chat_message('assistant'):
-        st.text(response)
+        ai_message = st.write_stream(
+             # Implementing streaming in the chatbot
+            # .stream method is used which returns a generator object. we can loop through this object and output its content one token at a time.
+            message_chunk.content for message_chunk, metadata in chatbot.stream( # type: ignore
+                # initial state
+                {"messages": [HumanMessage(content=user_input)]},
+                # config
+                config= {"configurable": {"thread_id": '1'}},
+                # stream mode
+                stream_mode='messages' # for llm chatbot output we use this mode.
+            )
+        ) # streamlit provides a component for streaming
+
+    # add the msg to history
+    st.session_state['message_history'].append({'role':'assistant','content': ai_message})
